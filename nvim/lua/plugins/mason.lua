@@ -1,8 +1,7 @@
 return {
 	{
-		"williamboman/mason.nvim",
-		opts = function(_, opts)
-			vim.list_extend(opts.ensure_installed or {}, { "hadolint", "elixir-ls", "stylua", "shfmt" })
-		end,
+		"mason-org/mason.nvim",
+		-- LazyVim adds these tools to its own list, which has stylua and shfmt
+		opts = { ensure_installed = { "hadolint", "elixir-ls" } },
 	},
 }
