@@ -4,7 +4,7 @@ return {
 		opts = function(_, opts)
 			local nls = require("null-ls")
 			opts.root_dir = opts.root_dir
-				or require("none-ls.utils").root_pattern(".null-ls-root", ".neoconf.json", "Makefile", ".git")
+				or require("null-ls.utils").root_pattern(".null-ls-root", ".neoconf.json", "Makefile", ".git")
 			opts.sources = {
 				nls.builtins.formatting.stylua,
 				nls.builtins.formatting.prettierd,

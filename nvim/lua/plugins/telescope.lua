@@ -6,13 +6,13 @@ return {
 	{
 		"nvim-telescope/telescope.nvim",
 		dependencies = { "nvim-lua/plenary.nvim" },
-		tag = "0.1.5",
+		version = false,
 		opts = {
 			defaults = {
 				mappings = {
 					n = {
-						["q"] = function()
-							require("telescope.actions").close()
+						["q"] = function(prompt_bufnr)
+							require("telescope.actions").close(prompt_bufnr)
 						end,
 					},
 				},
