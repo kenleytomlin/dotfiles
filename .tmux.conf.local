@@ -380,6 +380,10 @@ tmux_conf_urlscan_options="--compact --dedupe"
 # start with mouse mode enabled
 set -g mouse on
 
+# <prefix> + R repairs scroll and mouse after iTerm2 restarts under a live client.
+# tmux sends the alternate screen and mouse codes only at attach, so send them again.
+bind R run-shell "printf '\\033[?1049h\\033[?1000h\\033[?1002h\\033[?1003h\\033[?1006h' > '#{client_tty}'" \; refresh-client \; display-message "terminal modes restored"
+
 # force Vi mode
 #   really you should export VISUAL or EDITOR environment variable, see manual
 #set -g status-keys vi
